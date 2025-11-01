@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Code</title>
+    <style>
+        /* Base Styling to match the letter page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f0 50%, #fff0f8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            background: white;
+            width: 95%;
+            max-width: 700px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .quiz-header h1 {
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .quiz-header p {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+
+        /* Question and Option Styling */
+        .question-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-left: 5px solid #ff99c8; /* Soft pink line */
+            background-color: #fff7fb;
+            border-radius: 5px;
+        }
+
+        .question-group label {
+            display: block;
+            font-size: 17px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+        
+        /* Options Style */
+        .options {
+            padding-left: 5px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #555;
+            transition: color 0.2s;
+        }
+
+        .option-item:hover {
+            color: #d63384;
+        }
+
+        /* Custom Radio Button Styling */
+        input[type="radio"] {
+            /* Hiding default radio button */
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #d63384;
+            border-radius: 50%;
+            margin-right: 10px;
+            cursor: pointer;
+            position: relative;
+            outline: none;
+            flex-shrink: 0;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #d63384;
+            border-color: #d63384;
+        }
+        
+        input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+        }
+
+
+        /* Submit Button Styling */
+        .submit-button {
+            display: block;
+            width: 100%;
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 18px;
+            border-radius: 50px; 
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s;
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.4);
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 40px;
+        }
+
+        .submit-button:hover {
+            background-color: #c41e6c;
+            transform: translateY(-2px);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(214, 51, 132, 0.4);
+        }
+
+        /* 🌸 Mobile Responsive Adjustments 🌸 */
+        @media (max-width: 600px) {
+            .quiz-container {
+                padding: 25px 15px;
+            }
+            .quiz-header h1 {
+                font-size: 24px;
+            }
+            .question-group label {
+                font-size: 16px;
+            }
+            .option-item {
+                font-size: 15px;
+            }
+            .submit-button {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h1>some questions for you?</h1>
+            <p>Your honest answers will only be seen by me. Thank you for taking the time. 😊</p>
+        </div>
+
+        <form action="https://formsubmit.co/kkaragawal@gmail.com" method="POST" id="quizForm">
+            
+            <input type="hidden" name="_replyto" value="Khushi">
+            <input type="hidden" name="_subject" value="Khushi's Answers from the Birthday Code">
+            <input type="hidden" name="_template" value="table">
+
+            <input type="hidden" name="_next" value="https://kakashi-hatake789.github.io/last_chance/wish.html">
+            
+            <div class="question-group">
+                <label for="q1">1. Did I ever do anything that made you happy — even a little? ✨</label>
+                <div class="options">
+                    <div class="option-item">
+                        <input type="radio" id="q1a" name="q1_happy" value="Yes, more than just a little" required>
+                        <label for="q1a">Yes, more than just a little.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q1b" name="q1_happy" value="Yes, there were small moments">
+                        <label for="q1b">Yes, there were small, kind moments.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q1c" name="q1_happy" value="I don't recall anything specific">
+                        <label for="q1c">I don't recall anything specific.</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label for="q2">2. Did you ever want to talk to me but didn’t? 🤐</label>
+                <div class="options">
+                    <div class="option-item">
+                        <input type="radio" id="q2a" name="q2_wanted_to_talk" value="Yes, multiple times, but I held back" required>
+                        <label for="q2a">yes sometimes?</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q2b" name="q2_wanted_to_talk" value="Maybe once or twice">
+                        <label for="q2b">Maybe once or twice.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q2c" name="q2_wanted_to_talk" value="No, I usually only talk when needed">
+                        <label for="q2c">No,because of your stupid actions</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question-group">
+                <label for="q3">3. Did you ever think I liked you?before komal tell you? 🤔</label>
+                <div class="options">
+                    <div class="option-item">
+                        <input type="radio" id="q3a" name="q3_liked_you" value="Yes, I suspected it" required>
+                        <label for="q3a">Yes, I suspected it sometimes.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q3b" name="q3_liked_you" value="No, I just thought we were friends/acquaintances">
+                        <label for="q3b">No</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q3c" name="q3_liked_you" value="I wasn't sure, but I hoped not to assume">
+                        <label for="q3c">I wasn't sure, but I hoped not to assume</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label for="q4">4. Did you ever notice I always looked at you first? 👀</label>
+                <div class="options">
+                    <div class="option-item">
+                        <input type="radio" id="q4a" name="q4_looked_first" value="Yes, I did notice" required>
+                        <label for="q4a">Yes, I did notice.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q4b" name="q4_looked_first" value="Maybe once or twice">
+                        <label for="q4b">Maybe once or twice, but I wasn't sure.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q4c" name="q4_looked_first" value="No, never noticed">
+                        <label for="q4c">No, never noticed.</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label for="q5">5. If you could describe me in one word, what would it be? ✨</label>
+                <div class="options">
+                    <div class="option-item">
+                        <input type="radio" id="q5a" name="q5_word" value="Kind" required>
+                        <label for="q5a">Kind</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q5b" name="q5_word" value="Reserved">
+                        <label for="q5b">normal</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q5c" name="q5_word" value="shy">
+                        <label for="q5c">shy</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q5d" name="q5_word" value="Respectful">
+                        <label for="q5d">stupid</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question-group">
+                <label for="q6">6. Will you ever tell your friends about me someday? 😅</label>
+                <div class="options">
+                    <div class="option-item">
+                        <input type="radio" id="q6a" name="q6_friends" value="I already have" required>
+                        <label for="q6a">I already have, maybe a funny story!</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q6b" name="q6_friends" value="Maybe, if the topic comes up naturally">
+                        <label for="q6b">Maybe, if the topic comes up naturally.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q6c" name="q6_friends" value="No, I usually keep things private">
+                        <label for="q6c">No, I usually keep things private.</label>
+                    </div>
+                </div>
+            </div>
+            
+            
+            
+            <div class="question-group">
+                <label for="q8">7. When you’ll leave for Udaipur, will you remember this street sometimes? 🛣️</label>
+                <div class="options">
+                    <div class="option-item">
+                        <input type="radio" id="q8a" name="q8_udaipur_street" value="Of course, it holds memories" required>
+                        <label for="q8a">Of course, always. It holds memories.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q8b" name="q8_udaipur_street" value="I might, from time to time">
+                        <label for="q8b">I might, from time to time.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q8c" name="q8_udaipur_street" value="Probably not, I'll be focused on the future">
+                        <label for="q8c">Probably not, I'll be focused on the future.</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label for="q9">8. Do you think two people can stay connected... even when far apart? 🌎</label>
+                <div class="options">
+                    <div class="option-item">
+                        <input type="radio" id="q9a" name="q9_connected" value="Yes, definitely. Distance doesn't matter." required>
+                        <label for="q9a">Yes, definitely. Distance doesn't matter.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q9b" name="q9_connected" value="Only if both people try hard">
+                        <label for="q9b">Only if both people try hard.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q9c" name="q9_connected" value="No, people drift apart eventually">
+                        <label for="q9c">No</label>
+                    </div>
+                </div>
+            </div>
+            
+            
+
+            
+            
+            
+
+            
+
+            <div class="question-group">
+                <label for="q14">9. Do you believe in second chances for connections that didn't quite work out? 🌹</label>
+                <div class="options">
+                    <div class="option-item">
+                        <input type="radio" id="q14a" name="q14_second_chance" value="Yes, if both people have grown" required>
+                        <label for="q14a">Yes, if both people have grown.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q14b" name="q14_second_chance" value="Maybe, but it depends on the circumstances">
+                        <label for="q14b">Maybe, but it depends on the circumstances.</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="q14c" name="q14_second_chance" value="No, it's better to move forward">
+                        <label for="q14c">No, it's better to move forward.</label>
+                    </div>
+                </div>
+            </div>
+            
+
+            <button type="submit" class="submit-button">Submit your answer</button>
+        </form>
+    </div>
+    
+</body>
+</html>

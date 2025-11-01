@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #fce4ec; /* Light pink background */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to top */
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            width: 100%;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #ffabcb;
+        }
+        /* --- Flower Emojis Added --- */
+        .flower-top-left::before, .flower-top-right::before {
+            content: ''; /* Empty content for pseudo-elements */
+            position: absolute;
+            font-size: 3em; /* Larger size for the emoji */
+            line-height: 1; /* Adjust line-height for better centering */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .flower-top-left::before {
+            content: '🌸'; /* Left flower emoji */
+            top: 0;
+            left: 0;
+        }
+        .flower-top-right::before {
+            content: '💮'; /* Right flower emoji */
+            top: 0;
+            right: 0;
+        }
+
+        /* Original flower classes adjusted for pseudo-elements */
+        .flower-top-left, .flower-top-right {
+            position: absolute;
+            width: 60px; /* Increased size to fit emoji better */
+            height: 60px;
+            /* No background-image needed now as emojis are used via ::before */
+        }
+        .flower-top-left {
+            top: 10px; /* Adjusted position */
+            left: 10px;
+        }
+        .flower-top-right {
+            top: 10px; /* Adjusted position */
+            right: 10px;
+            /* No need for transform: scaleX(-1) for different emojis */
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff69b4;
+            text-align: center;
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 10;
+        }
+        p {
+            color: #4a4a4a;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        .dear-khushi {
+            font-weight: 600;
+            color: #333;
+        }
+        .highlight-pink {
+            color: #ff69b4;
+            font-weight: 600;
+        }
+        .quote {
+            font-style: italic;
+            color: #d84315;
+            border-left: 3px solid #ffabcb;
+            padding-left: 15px;
+            margin-left: 20px;
+        }
+        .emoji {
+            font-size: 1.2em;
+            vertical-align: middle;
+        }
+        /* ---- Button Styling ---- */
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .next-button {
+            background-color: #ff69b4;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .next-button:hover {
+            background-color: #e65a9e;
+            transform: translateY(-2px);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container { padding: 20px; margin: 10px; }
+            h1 { font-size: 2.2em; margin-top: 10px; margin-bottom: 20px; }
+            p { font-size: 1em; }
+            .next-button { padding: 10px 20px; font-size: 1em; }
+            .flower-top-left, .flower-top-right {
+                width: 50px; /* Adjust size for smaller screens */
+                height: 50px;
+            }
+            .flower-top-left::before, .flower-top-right::before {
+                font-size: 2.5em;
+            }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 15px; }
+            h1 { font-size: 1.8em; }
+            p { font-size: 0.95em; }
+            .flower-top-left, .flower-top-right {
+                width: 40px;
+                height: 40px;
+                top: 8px; /* Further adjust position */
+                left: 8px;
+                right: 8px;
+            }
+            .flower-top-left::before, .flower-top-right::before {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="flower-top-left"></div>
+        <div class="flower-top-right"></div>
+        <h1>A Special Message For You</h1>
+        <p class="dear-khushi">Dear Khushi,</p>
+
+        <p><span class="highlight-pink emoji">🌸</span> Mujhe pata hai life hamesha easy nahi hoti — studies, expectations aur sab kuch handle karna mushkil hota hai… par aapne sab kuch itne pyar aur strength ke saath sambhala hai, main sach me respect karta hoon. Aap har khushi, sukoon aur pyaar ke layak ho jo duniya de sakti hai. 🌷</p>
+
+        <p>Suna hai aap Udaipur jaane wali ho — bas yahi ummed hai ki yeh safar aapke liye bohot saare achi yaadein, growth aur muskurahat le aaye. ✨</p>
+
+        <p class="quote">"Maybe distance will come between us, but I'll always wish the best for you... no matter where you are. And maybe I never said it aloud, but a part of my heart will always smile whenever I think of you." 💖 <span class="emoji">💖</span>"</p>
+
+        <p>Main bas itna kehna chahta hoon — agar kabhi bhi maine aapko uncomfortable feel karaya ho, toh mujhe maaf kar dena… mera aisa kabhi iraada nahi tha. Aap hamesha mere liye special rahi ho. 💫</p>
+
+        <p><span class="highlight-pink emoji">Aur please, bilkul tension mat lena — main aapse kuch expect nahi karta, na hi kuch return me chahta hoon. Maine bas dil ki baat likh di. Aap apni studies aur dreams pe focus karte raho — wahi sabse zaroori hai. Main hamesha yahi chahta hoon ki aap khush raho, safe raho aur life me bohot aage badho. 🌸</span></p>
+
+        <p>Once again happy birthday madam ji <span class="emoji">💐</span>.</p>
+        <p>Hamesha muskurati rahiye, aapki muskurahat sabse khoobsurat lagti hai. 🌷</p>
+
+        <div class="button-container">
+            <a href="quiz1.html" class="next-button" >Click Here For Something More...</a>
+        </div>
+    </div>
+</body>
+</html>
